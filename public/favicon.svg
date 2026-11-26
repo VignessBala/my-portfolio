@@ -1,6 +1,6 @@
 <svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
   <!-- Dark rounded background -->
-  <rect x="0" y="0" width="64" height="64" rx="14" fill="#0F172A"/>
+  <rect x="0" y="0" width="64" height="64" rx="14" fill="#070E19"/>
 
   <!-- Bold B monogram -->
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -14,6 +14,6 @@
     <path d="M22 30H38C44 30 48 34 48 38C48 42 44 50 38 50H22" stroke="white" stroke-width="10"/>
     
     <!-- Subtle V accent -->
-    <path d="M36 18L46 46L52 28" stroke="#8B5CF6" stroke-width="6"/>
+    <path d="M36 18L46 46L52 28" stroke="#79EDFF" stroke-width="6"/>
   </g>
 </svg>

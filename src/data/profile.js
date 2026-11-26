@@ -1,218 +1,319 @@
+const lynxLinks = [
+  { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.palletmobilepos" },
+  { label: "App Store", href: "https://apps.apple.com/in/app/pallet-lynx/id6746398559" },
+];
+
+const iqLinks = [
+  { label: "Google Play", href: "https://play.google.com/store/apps/details?id=co.palletnow.mrms" },
+  { label: "App Store", href: "https://apps.apple.com/in/app/pallet-iq/id6792767795" },
+];
+
+const trueFaceLinks = [
+  { label: "Google Play", href: "https://play.google.com/store/apps/details?id=co.palletnow.truefacebypallet" },
+  { label: "App Store", href: "https://apps.apple.com/in/app/trueface-by-pallet/id6781296844" },
+];
+
+const palletWebLink = { label: "PalletNow web app", href: "https://app.palletnow.co/" };
+const wishlistLink = { label: "Shopify App Store", href: "https://apps.shopify.com/swym-relay" };
+const momoLinks = [
+  { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.consumerug&hl=en&pli=1" },
+  { label: "App Store", href: "https://apps.apple.com/us/app/mtn-momo/id1474080783" },
+];
+
 export const profile = {
   name: "Bala Vigness",
-  title: "Software Engineer | Front End Developer (Web & Mobile)",
-  heroHeadline: "Production-focused React Native and front-end engineer for web and mobile products.",
+  title: "Senior Software Development Engineer · Team Lead",
   summary:
-    "I build stable, high-performance React, React Native, and TypeScript applications with a strong focus on reusable architecture, API-driven flows, production triage, and release support.",
+    "I lead web and mobile engineering at Pallet, building React web platforms and React Native apps for iOS and Android.",
   about:
-    "Over 4 years, I have shipped frontend and mobile experiences across Shopify, fintech, banking, compliance, and food delivery products. My work usually sits at the point where product delivery, production debugging, and engineering ownership meet: reusable components, navigation and state flows, API integration, hotfixes, release readiness, and incident follow-through.",
-  location: "Chennai, India",
+    "I have 5+ years building software across retail, point-of-sale, HRMS, logistics, fintech, and banking. At Pallet, I lead a three-person team delivering a React web platform and seven production mobile apps for 22 retail clients. Previously, I led the nine-person MTN MoMo Uganda team and helped resolve 20+ production incidents in 60 days.",
+  location: "Bengaluru, Karnataka, India",
   email: "balavigness007@gmail.com",
   phone: "+91 8489517709",
   phoneLink: "+918489517709",
   linkedin: "https://www.linkedin.com/in/bala-vigness/",
   resumePath: "/Bala_Vigness_FrontEnd.pdf",
-  availability: "Open to front-end, React Native, and product engineering roles",
-  heroNote:
-    "From merchant storefronts to mobile money apps, I focus on reliability, performance, and clean delivery under production pressure.",
-  contactIntro:
-    "If you need someone who can build features, handle releases, and stay calm when production issues show up, send a message here.",
   stats: [
-    { value: "4+", label: "years across web and mobile delivery" },
-    { value: "30+", label: "production bugs and hotfixes resolved" },
-    { value: "55+", label: "QA defects closed on banking products" },
-    { value: "9", label: "engineers led on a React Native team" },
+    { value: "5+", label: "years in web and mobile engineering" },
+    { value: "7", label: "production mobile apps at Pallet" },
+    { value: "400+", label: "store locations served by Pallet apps" },
+    { value: "98%", label: "crash-free rate across Pallet releases" },
   ],
   strengths: [
     {
-      title: "Frontend architecture",
+      title: "System and app architecture",
       description:
-        "Reusable components, hooks, state boundaries, and UI patterns that can scale beyond a single release.",
+        "Design React and React Native platforms with shared, typed API contracts, offline-first data flows, and native integrations.",
     },
     {
-      title: "Production triage",
+      title: "Hardware and payments",
       description:
-        "Issue investigation, root-cause analysis, hotfix delivery, and post-release support for live products.",
+        "Build thermal printing over Bluetooth and LAN, integrate Razorpay, and deliver point-of-sale checkout workflows.",
     },
     {
-      title: "Cross-functional delivery",
+      title: "Team leadership and releases",
       description:
-        "Comfort working with QA, backend, product, and release workflows without needing a narrow role boundary.",
+        "Mentor engineers, coordinate delivery with product, backend, and QA, and own store releases and production triage.",
     },
   ],
-  domains: [
-    "E-commerce / Retail Tech",
-    "FinTech / Digital Payments",
-    "Banking / Core Banking Systems",
-    "GovTech / Compliance Automation",
-    "FoodTech / Delivery Platforms",
-  ],
+  domains: ["Retail", "Point of Sale", "HRMS", "Logistics", "Fintech", "Banking"],
   skillGroups: [
     {
-      name: "Frontend",
-      items: ["ReactJS", "Angular", "TypeScript", "JavaScript"],
+      name: "Web",
+      items: [
+        "React.js, Next.js, TypeScript, JavaScript",
+        "Redux Toolkit, TanStack Query and Table",
+        "Material UI, React Router, Formik, Yup",
+        "Chart.js, Webpack, Express",
+      ],
     },
     {
       name: "Mobile",
-      items: ["React Native CLI", "React Navigation", "Flutter"],
-    },
-    {
-      name: "Native Touchpoints",
       items: [
-        "Kotlin",
-        "Java",
-        "Android SDK",
-        "Jetpack Compose",
-        "Swift (Exposure)",
-        "Objective-C (Exposure)",
+        "React Native New Architecture, CLI, Expo, EAS",
+        "Redux Toolkit, Zustand, TanStack React Query",
+        "React Navigation, Reanimated, FlashList, MMKV",
+        "Vision Camera, Notifee, FCM, deep linking",
       ],
     },
     {
-      name: "State And Data",
+      name: "Hardware, payments and data",
       items: [
-        "Redux",
-        "Redux Toolkit",
-        "Context API",
-        "REST APIs",
-        "GraphQL",
-        "Async Programming",
+        "BLE, Bluetooth Classic, ESC/POS printing",
+        "Razorpay Payment Gateway",
+        "REST APIs, GraphQL, Axios",
+        "SQLite, AsyncStorage, offline-first sync, Firebase",
       ],
     },
     {
-      name: "Delivery",
+      name: "Architecture and native",
       items: [
-        "Git",
-        "GitHub Actions",
-        "Jenkins",
-        "Code Reviews",
-        "Performance Optimization",
-        "Release Support",
+        "System design, web and mobile app architecture",
+        "Offline-first design, monorepos, OpenAPI",
+        "Kotlin, Jetpack Compose, Java, Android SDK",
+        "Swift (working exposure), Xcode",
+      ],
+    },
+    {
+      name: "Quality, performance and security",
+      items: [
+        "Jest, React Native Testing Library",
+        "Firebase Crashlytics and Analytics, Sentry",
+        "Hermes, React Compiler, R8/ProGuard",
+        "Keychain/Keystore, biometric authentication",
+      ],
+    },
+    {
+      name: "Release and collaboration",
+      items: [
+        "Google Play Console, App Store Connect, EAS Build and Submit",
+        "GitHub Actions CI/CD, Git, Slack, Agile/Scrum",
+        "Claude Code, Cursor, GitHub Copilot",
       ],
     },
   ],
   education: {
     degree: "Bachelor of Engineering",
-    school: "Kathir College of Engineering | 2017 - 2021",
+    school: "Kathir College of Engineering · 2017–2021",
     score: "89%",
   },
   experience: [
     {
-      period: "March 2025 - Present",
+      period: "April 2026 – Present",
+      role: "Software Development Engineer II (SDE II) · Team Lead, Web & Mobile",
+      company: "Pallet",
+      location: "Bengaluru, Karnataka",
+      highlights: [
+        "Lead a three-member team delivering seven production apps for 22 retail clients across 400+ stores, alongside the React retail management platform.",
+        "Own weekly, often twice-weekly, releases from Android signing and AAB builds and iOS provisioning through versioning, dev/stage/prod environments, store submissions, and forced updates.",
+        "Integrated Razorpay checkout and payment outcome callbacks with environment-specific keys in Twinleaves and Pallet Move.",
+        "Maintain a 98% crash-free rate with a suite of over 80 Jest and React Native Testing Library test files, Crashlytics and Sentry monitoring, Hermes on the New Architecture, and R8/ProGuard builds.",
+        "Run code reviews, pairing, onboarding, sprint planning, and production triage with product, backend, and QA.",
+      ],
+      links: [palletWebLink],
+    },
+    {
+      period: "March 2025 – April 2026",
       role: "Analyst Programmer",
       company: "Unimity Solutions",
-      client: "SWYM CORP | Wishlist Plus",
-      location: "Chennai",
+      location: "Chennai, Tamil Nadu",
       highlights: [
-        "Revamped Shopify storefront and admin modules using ReactJS and TypeScript with reusable components, forms, and routing.",
-        "Implemented Shopify GraphQL integrations with Redux and Redux Toolkit for cache-aware client flows.",
-        "Owned requirements, development, unit testing, code reviews, releases, and production triage end to end.",
-        "Improved merchant stability by resolving 30+ bugs and hotfixes across live releases.",
+        "Built chat, dashboard, authentication, and admin workflows for UniGenie, an AI sales tutor using Next.js, TypeScript, and OpenAI APIs.",
+        "Shipped storefront and admin features for SWYM Corp’s Wishlist Plus using React.js, TypeScript, Polaris, Redux Toolkit, and Shopify GraphQL APIs.",
+        "Owned code reviews, unit testing, and releases. Resolved 30+ production defects affecting live merchants.",
       ],
-      link: {
-        label: "View Wishlist Plus",
-        href: "https://apps.shopify.com/swym-relay",
-      },
+      links: [wishlistLink],
     },
     {
-      period: "October 2024 - February 2025",
-      role: "Senior Software Engineer - Team Lead",
-      company: "Future Focus Infotech",
-      client: "Unimity Solutions | MTN MoMo",
-      location: "Client delivery",
+      period: "October 2024 – February 2025",
+      role: "Senior Software Engineer / Team Lead",
+      company: "Future Focus Infotech (C2C contract)",
+      location: "Chennai, Tamil Nadu",
       highlights: [
-        "Led a 9-member team building and maintaining a production React Native app for payments and transactions.",
-        "Built scalable flows with React Native CLI, Redux, React Navigation, and REST API integration.",
-        "Coordinated Play Store and App Store releases while handling post-release stability work and hotfixes.",
-        "Closed 20+ production incidents with RCA-backed fixes and accelerated delivery by unblocking QA, backend, and product teams early.",
+        "Led a nine-person team delivering payment and transaction features for the MTN MoMo Uganda wallet on Android and iOS.",
+        "Set standards for React Native CLI, Redux, React Navigation, reusable components, code review, mentoring, and delivery planning.",
+        "Coordinated Android and iOS releases with backend, QA, product, and DevOps. Resolved 20+ production incidents in 60 days through root-cause analysis and hotfixes.",
       ],
-      link: {
-        label: "View MTN MoMo",
-        href: "https://play.google.com/store/apps/details?id=com.consumerug&hl=en&pli=1",
-      },
+      links: momoLinks,
     },
     {
-      period: "April 2023 - September 2024",
+      period: "April 2023 – September 2024",
       role: "Software Engineer",
       company: "Cloudrevel Innovations",
-      client: "Auto Audit / Let's Dine",
-      location: "Chennai",
+      location: "Chennai, Tamil Nadu",
       highlights: [
-        "Developed React Native features for message mirroring across SMS and email plus audit workflow automation.",
-        "Stabilized lifecycle-critical flows so the app continued reliably after reboot and relaunch scenarios.",
-        "Integrated REST APIs and async state management with Redux and Context API, while supporting Kotlin updates when needed.",
-        "Reduced recurring user issues by 30% through restart reliability fixes and lifecycle edge-case cleanup.",
+        "Built message mirroring, audit automation, and food-delivery workflows in React Native using Redux, Context, and REST APIs.",
+        "Developed native Android features in Kotlin and Jetpack Compose for eight months alongside the React Native codebase.",
+        "Improved background, reboot, and relaunch behavior, reducing recurring issues by 30% through root-cause analysis and restart fixes.",
       ],
     },
     {
-      period: "January 2022 - March 2023",
+      period: "January 2022 – March 2023",
       role: "Software Engineer",
       company: "F2V Technologies",
-      client: "STARCBS / STARONE",
-      location: "Chennai",
+      location: "Chennai, Tamil Nadu",
       highlights: [
-        "Built core banking web modules in Angular with ASP.NET Core Web API integrations backed by MySQL and MariaDB.",
-        "Delivered micro-frontend aligned transaction, inventory, and charge management workflows.",
-        "Resolved 55+ QA defects, shipped 20+ screens, and supported sprint releases with timely fixes.",
-        "Developed React Native mobile modules for banking workflows and stabilized API-driven UI flows through QA refinements.",
+        "Delivered 20+ STARCBS web screens across transactions, inventory, and charges with Angular, ASP.NET Core Web API, and MySQL/MariaDB. Resolved 55+ QA defects.",
+        "Delivered 20+ reusable, API-driven React Native banking screens for STARONE using Redux, React Navigation, and REST APIs. Resolved UI and API edge cases with QA.",
       ],
+    },
+  ],
+  palletProjects: [
+    {
+      title: "Pallet Lynx",
+      label: "Mobile point of sale",
+      stack: "React Native, Expo, TypeScript, OpenAPI, React Query",
+      summary: "Mobile billing for retail and restaurants, including checkout, split payments, UPI, loyalty, and dine-in workflows.",
+      outcomes: [
+        "Built cart, checkout, kitchen order tickets, table management, weighing-scale integration, and barcode scanning.",
+        "Implemented ESC/POS receipt printing over BLE, Bluetooth Classic, and Wi-Fi/LAN TCP sockets, including connection handling and print queues.",
+        "Designed a pnpm monorepo with Orval-generated React Query clients and Zod schemas. Optimized large lists using FlashList and React Compiler.",
+        "Automated validation, builds, and submissions to Google Play internal testing and TestFlight using GitHub Actions and EAS.",
+      ],
+      links: lynxLinks,
+    },
+    {
+      title: "Pallet IQ",
+      label: "Retail operations",
+      stack: "React Native, TypeScript, Redux Toolkit, SQLite, REST APIs, Firebase",
+      summary: "Mobile retail operations spanning product scanning, inventory, orders, subscriptions, and dashboards.",
+      outcomes: [
+        "Designed offline-first flows with SQLite persistence, network sync, retries, and recovery for low-connectivity stores.",
+        "Added biometric login and environment-based configuration.",
+        "Diagnosed production issues across the UI, APIs, data sync, and state.",
+      ],
+      links: iqLinks,
+    },
+    {
+      title: "TrueFace by Pallet",
+      label: "HRMS and face attendance",
+      stack: "React Native, Vision Camera, Redux Toolkit, Zustand, FCM, Notifee",
+      summary: "Built and shipped the Android and iOS app as its sole engineer, covering attendance, leave, payslips, and employee self-service.",
+      outcomes: [
+        "Built face enrollment and attendance using Vision Camera, GPS geofencing, and device binding.",
+        "Implemented OTP/PIN authentication and token-based sessions with Axios interceptors.",
+        "Integrated FCM and Notifee with deep links and foreground and background notification handling.",
+      ],
+      links: trueFaceLinks,
+    },
+    {
+      title: "Pallet web platform",
+      label: "Retail management",
+      stack: "React.js, TypeScript, Redux Toolkit, TanStack Query and Table, Material UI",
+      summary: "A multi-outlet retail management platform covering inventory, purchasing, sales orders, billing, e-way bills, and reporting.",
+      outcomes: [
+        "Built and maintained React features using Formik, Yup, and React Router in a Webpack and Express-rendered app.",
+      ],
+      links: [palletWebLink],
     },
   ],
   caseStudies: [
     {
-      label: "E-commerce",
+      title: "Pallet RMS",
+      summary: "Mobile retail management for sales, inventory, and orders.",
+      links: [
+        { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.palletrmsapp" },
+        { label: "App Store", href: "https://apps.apple.com/us/app/pallet-retail-os/id6477288436" },
+      ],
+    },
+    {
+      title: "Digirack",
+      summary: "B2B product catalog and supplier ordering.",
+      links: [
+        { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.palletmarketplace" },
+        { label: "App Store", href: "https://apps.apple.com/gb/app/pallet-digirack/id6824532673" },
+      ],
+    },
+    {
+      title: "Pallet Move",
+      summary: "Delivery operations app with Razorpay integration.",
+      links: [
+        { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.pallet.deliveryApp" },
+        { label: "App Store", href: "https://apps.apple.com/us/app/pallet-move/id6823624745" },
+      ],
+    },
+    {
+      title: "Twinleaves",
+      summary: "Grocery ordering app with Razorpay checkout.",
+      links: [
+        { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.twinleaves" },
+        { label: "App Store", href: "https://apps.apple.com/al/app/twinleaves-grocery-app/id6475560717" },
+      ],
+    },
+    {
       title: "Wishlist Plus",
-      stack: "ReactJS, TypeScript, GraphQL, Redux Toolkit",
-      summary:
-        "A Shopify-facing storefront and admin experience where reusable UI, typed integrations, and release discipline mattered more than template polish.",
+      label: "Shopify e-commerce",
+      stack: "React.js, TypeScript, Shopify Polaris, Redux Toolkit, Shopify GraphQL",
+      summary: "Storefront and admin features for SWYM Corp’s Shopify app.",
       outcomes: [
-        "Revamped storefront and admin modules for merchant-facing workflows.",
-        "Introduced cache-aware GraphQL client flows backed by Redux Toolkit.",
-        "Reduced production noise with 30+ resolved issues across active releases.",
+        "Shipped merchant-facing features with reusable UI and GraphQL integrations.",
+        "Owned reviews, unit testing, and releases. Resolved 30+ production defects for live merchants.",
       ],
-      link: {
-        label: "Open App Listing",
-        href: "https://apps.shopify.com/swym-relay",
-      },
+      links: [wishlistLink],
     },
     {
-      label: "FinTech",
-      title: "MTN MoMo",
-      stack: "React Native CLI, Redux, React Navigation, REST APIs",
-      summary:
-        "A production payments app where release confidence, team coordination, and post-release recovery speed were core requirements.",
+      title: "MTN MoMo Uganda",
+      label: "Mobile payments",
+      stack: "React Native CLI, Redux, React Navigation",
+      summary: "Led the nine-person team responsible for payment and transaction features in the Android and iOS wallet.",
       outcomes: [
-        "Led a 9-member engineering team across development and maintenance.",
-        "Improved stability by resolving 20+ incidents inside a 60-day window.",
-        "Worked across mobile release pipelines for both Play Store and App Store.",
+        "Set architecture standards for navigation and reusable components, and mentored engineers through reviews and delivery planning.",
+        "Coordinated both store releases and resolved 20+ production incidents in 60 days.",
       ],
-      link: {
-        label: "Open Play Store Listing",
-        href: "https://play.google.com/store/apps/details?id=com.consumerug&hl=en&pli=1",
-      },
+      links: momoLinks,
     },
     {
-      label: "Compliance",
-      title: "Auto Audit / Let's Dine",
-      stack: "React Native, Redux, Context API, Kotlin",
-      summary:
-        "Feature work centered on audit automation, lifecycle resilience, and reliable continuity after restarts or device-level interruptions.",
+      title: "Auto Audit / Let’s Dine",
+      label: "Audit and food delivery",
+      stack: "React Native, Redux, Context, REST APIs, Kotlin, Jetpack Compose",
+      summary: "Built message mirroring, audit automation, and food delivery features across React Native and native Android.",
       outcomes: [
-        "Implemented SMS and email message mirroring features.",
-        "Improved app continuity after reboot and relaunch events.",
-        "Reduced recurring user issues by 30% through lifecycle-focused fixes.",
+        "Spent eight months developing native Android features with Kotlin and Jetpack Compose.",
+        "Reduced recurring issues by 30% by fixing lifecycle behavior across backgrounding, reboots, and relaunches.",
       ],
     },
     {
-      label: "Banking",
-      title: "STARCBS / STARONE",
-      stack: "Angular, ASP.NET Core Web API, React Native, MySQL",
-      summary:
-        "A dual web-and-mobile banking delivery context spanning operational screens, business logic, API integration, and QA-heavy release cycles.",
+      title: "STARCBS",
+      label: "Core banking web",
+      stack: "Angular, ASP.NET Core Web API, MySQL, MariaDB",
+      summary: "Delivered web banking modules for transactions, inventory, and charges.",
+      outcomes: ["Shipped 20+ screens and resolved 55+ QA defects."],
+    },
+    {
+      title: "UniGenie",
+      label: "AI sales tutor",
+      stack: "React.js, Next.js, TypeScript, Redux, OpenAI APIs",
+      summary: "Delivered chat, dashboard, authentication, and administration workflows for an AI sales tutoring platform.",
       outcomes: [
-        "Delivered 20+ workflow screens and banking modules.",
-        "Closed 55+ QA defects across sprint releases.",
-        "Handled API edge cases and mobile refinement work for smoother end-to-end flows.",
+        "Worked with MongoDB, Redis, NextAuth, Docker, and AWS alongside the React and Next.js app.",
       ],
+    },
+    {
+      title: "STARONE",
+      label: "Mobile banking",
+      stack: "React Native, Redux, React Navigation, REST APIs",
+      summary: "Built 20+ reusable, API-driven mobile banking screens.",
+      outcomes: ["Resolved UI and API edge cases with QA during sprints."],
     },
   ],
 };
