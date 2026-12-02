@@ -270,7 +270,12 @@ function AdminPage() {
           </div>
         </header>
 
-        {authState !== "authenticated" ? (
+        {authState === "loading" ? (
+          <section className="admin-session-loading" role="status" aria-live="polite">
+            <span className="admin-session-loading__spinner" aria-hidden="true" />
+            <p>Opening your inbox...</p>
+          </section>
+        ) : authState === "unauthenticated" ? (
           <section className="admin-card admin-login">
             <div>
               <p className="admin-card__eyebrow">Admin Login</p>

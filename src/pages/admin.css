@@ -17,6 +17,10 @@ html:has(.admin-shell) { font-size: 62.5%; }
 .admin-link, .admin-button { border: 0; border-radius: 10px; padding: 11px 16px; background: #26332d; color: #e9efec; font-weight: 700; }
 .admin-button { background: #63d8a5; color: #102a1e; }
 .admin-button--ghost { background: #26332d; color: #e9efec; }
+.admin-session-loading { display: grid; justify-items: center; align-content: center; min-height: 320px; color: #a5b4ac; }
+.admin-session-loading__spinner { width: 28px; height: 28px; border: 3px solid #34483d; border-top-color: #83dbad; border-radius: 50%; animation: admin-spin .8s linear infinite; }
+@keyframes admin-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .admin-session-loading__spinner { animation: none; } }
 .admin-login { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; padding: 55px; border: 1px solid #314039; border-radius: 20px; background: #19221e; }
 .admin-card__eyebrow { margin: 0 0 12px; color: #7ed9ad; font-size: 1.1rem; font-weight: 700; letter-spacing: .15em; }
 .admin-login h2 { margin: 0; font-size: clamp(2.8rem, 4vw, 4.8rem); line-height: 1.1; }
