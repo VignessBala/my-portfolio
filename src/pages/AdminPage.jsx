@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import gradientBg from "../assets/bg_greidant.png";
 import "./admin.css";
@@ -13,7 +13,12 @@ const statusState = {
   message: "",
 };
 
-const PAGE_SIZE = 5;
+const readJson = async (response) => {
+  if (!response.headers.get("content-type")?.includes("application/json")) {
+    throw new Error("The admin API is unavailable. Run the app with Vercel dev to use the admin inbox locally.");
+  }
+  return response.json();
+};
 
 const formatDate = (value) => {
   if (!value) {
@@ -68,7 +73,8 @@ function AdminPage() {
   const [loginStatus, setLoginStatus] = useState(statusState);
   const [submissions, setSubmissions] = useState([]);
   const [selectedSubmissionId, setSelectedSubmissionId] = useState(null);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [search, setSearch] = useState("");
+  const [mobileChatOpen, setMobileChatOpen] = useState(false);
   const [submissionsStatus, setSubmissionsStatus] = useState({
     type: "idle",
     message: "",
@@ -79,7 +85,7 @@ function AdminPage() {
 
     try {
       const response = await fetch("/api/admin/session");
-      const result = await response.json();
+      const result = await readJson(response);
 
       if (!response.ok) {
         throw new Error(result.error || "Could not verify admin session.");
@@ -113,7 +119,7 @@ function AdminPage() {
 
     try {
       const response = await fetch("/api/admin/submissions");
-      const result = await response.json();
+      const result = await readJson(response);
 
       if (response.status === 401) {
         setAuthState("unauthenticated");
@@ -129,7 +135,6 @@ function AdminPage() {
 
       const nextSubmissions = result.submissions || [];
       setSubmissions(nextSubmissions);
-      setCurrentPage(1);
       setSelectedSubmissionId((current) => {
         if (
           current &&
@@ -190,7 +195,7 @@ function AdminPage() {
         },
         body: JSON.stringify(formData),
       });
-      const result = await response.json();
+      const result = await readJson(response);
 
       if (!response.ok) {
         throw new Error(result.error || "Login failed.");
@@ -218,29 +223,17 @@ function AdminPage() {
       setUsername("");
       setSubmissions([]);
       setSelectedSubmissionId(null);
-      setCurrentPage(1);
       setAuthState("unauthenticated");
       setLoginStatus(statusState);
       setSubmissionsStatus(statusState);
     }
   };
 
-  const totalPages = Math.max(1, Math.ceil(submissions.length / PAGE_SIZE));
-
-  useEffect(() => {
-    setCurrentPage((current) => Math.min(current, totalPages));
-  }, [totalPages]);
-
-  const latestSubmission = submissions[0];
-  const selectedSubmission =
-    submissions.find((submission) => submission.id === selectedSubmissionId) ||
-    latestSubmission ||
-    null;
+  const selectedSubmission = submissions.find((submission) => submission.id === selectedSubmissionId) || null;
   const replyHref = getReplyHref(selectedSubmission);
-  const pageStartIndex = (currentPage - 1) * PAGE_SIZE;
-  const visibleSubmissions = submissions.slice(
-    pageStartIndex,
-    pageStartIndex + PAGE_SIZE,
+  const visibleSubmissions = submissions.filter((submission) =>
+    [submission.name, submission.email, submission.subject, submission.message]
+      .some((value) => String(value || "").toLowerCase().includes(search.toLowerCase().trim())),
   );
 
   return (
@@ -332,200 +325,46 @@ function AdminPage() {
             </form>
           </section>
         ) : (
-          <section className="admin-dashboard">
-            <div className="admin-overview">
-              <article className="admin-card admin-overview__hero">
-                <p className="admin-card__eyebrow">Inbox Overview</p>
-                <h2>{submissions.length} active conversations</h2>
-                <p className="admin-card__copy">
-                  A focused review space for portfolio queries. Open a thread on
-                  the left and keep the message detail isolated on the right.
-                </p>
-                <div className="admin-overview__meta">
-                  <div className="admin-overview__item">
-                    <span>Signed in</span>
-                    <strong>{username}</strong>
-                  </div>
-                  <div className="admin-overview__item">
-                    <span>Latest query</span>
-                    <strong>
-                      {latestSubmission
-                        ? formatDate(
-                            latestSubmission.createdAt ||
-                              latestSubmission.receivedAt,
-                          )
-                        : "No submissions yet"}
-                    </strong>
-                  </div>
+          <section className={`admin-dashboard ${mobileChatOpen ? "admin-dashboard--chat-open" : ""}`}>
+            <section className="admin-inbox" aria-label="Contact inbox">
+              <aside className="admin-inbox__list">
+                <div className="admin-list-heading">
+                  <div><p className="admin-card__eyebrow">PORTFOLIO INBOX</p><h1>Messages <span>{submissions.length}</span></h1></div>
+                  <button type="button" className="admin-icon-button" onClick={loadSubmissions} disabled={submissionsStatus.type === "loading"} aria-label="Refresh inbox" title="Refresh inbox">↻</button>
                 </div>
-              </article>
-
-              <article className="admin-card admin-overview__actions">
-                <p className="admin-card__eyebrow">Control</p>
-                <h2>Stay current</h2>
-                <p className="admin-card__copy">
-                  Pull the latest Firestore data whenever you need it.
-                </p>
-                <button
-                  type="button"
-                  className="admin-button"
-                  onClick={loadSubmissions}
-                  disabled={submissionsStatus.type === "loading"}
-                >
-                  {submissionsStatus.type === "loading"
-                    ? "Refreshing..."
-                    : "Refresh inbox"}
-                </button>
-              </article>
-            </div>
-
-            {submissionsStatus.message ? (
-              <p
-                className={`admin-status ${
-                  submissionsStatus.type === "error"
-                    ? "admin-status--error"
-                    : ""
-                }`}
-              >
-                {submissionsStatus.message}
-              </p>
-            ) : null}
-
-            <section className="admin-inbox">
-              <aside className="admin-card admin-inbox__list">
-                <div className="admin-section__header">
-                  <div>
-                    <p className="admin-card__eyebrow">Queries</p>
-                    <h2>Inbox</h2>
-                  </div>
-                  <span className="admin-section__count">{submissions.length}</span>
+                <label className="admin-search"><span aria-hidden="true">⌕</span><input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search messages" aria-label="Search messages" /></label>
+                <div className="admin-list-caption">ALL MESSAGES <span>{visibleSubmissions.length}</span></div>
+                {submissionsStatus.message && <p className={`admin-list-status ${submissionsStatus.type === "error" ? "admin-status--error" : ""}`} role="status">{submissionsStatus.message}</p>}
+                <div className="admin-thread-list">
+                  {visibleSubmissions.map((submission) => (
+                    <button key={submission.id} type="button" className={`admin-thread ${submission.id === selectedSubmission?.id ? "admin-thread--active" : ""}`} onClick={() => { setSelectedSubmissionId(submission.id); setMobileChatOpen(true); }}>
+                      <div className="admin-thread__avatar">{getInitials(submission.name)}</div>
+                      <div className="admin-thread__content">
+                        <div className="admin-thread__row"><strong>{submission.name || "Unknown sender"}</strong><time>{formatDate(submission.createdAt || submission.receivedAt)}</time></div>
+                        <p>{submission.subject || "No subject"}</p>
+                        <small>{truncate(submission.message, 80) || "No message body."}</small>
+                      </div>
+                    </button>
+                  ))}
+                  {!visibleSubmissions.length && submissionsStatus.type !== "loading" && <p className="admin-list-empty">{search ? "No messages match your search." : "No contact submissions yet."}</p>}
                 </div>
-
-                {submissions.length === 0 ? (
-                  <div className="admin-empty-state">
-                    <p>No contact submissions yet.</p>
-                  </div>
-                ) : (
-                  <>
-                    <div className="admin-thread-list">
-                      {visibleSubmissions.map((submission) => {
-                        const isActive = submission.id === selectedSubmission?.id;
-
-                        return (
-                          <button
-                            key={submission.id}
-                            type="button"
-                            className={`admin-thread ${isActive ? "admin-thread--active" : ""}`}
-                            onClick={() => setSelectedSubmissionId(submission.id)}
-                          >
-                            <div className="admin-thread__avatar">
-                              {getInitials(submission.name)}
-                            </div>
-                            <div className="admin-thread__content">
-                              <div className="admin-thread__row">
-                                <strong>{submission.name || "Unknown sender"}</strong>
-                                <span>
-                                  {formatDate(
-                                    submission.createdAt || submission.receivedAt,
-                                  )}
-                                </span>
-                              </div>
-                              <p>{submission.subject || "No subject"}</p>
-                              <small>
-                                {truncate(submission.message, 68) || "No message body."}
-                              </small>
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <div className="admin-pagination">
-                      <button
-                        type="button"
-                        className="admin-pagination__button"
-                        onClick={() => setCurrentPage((current) => Math.max(1, current - 1))}
-                        disabled={currentPage === 1}
-                      >
-                        Prev
-                      </button>
-                      <span className="admin-pagination__label">
-                        Page {currentPage} of {totalPages}
-                      </span>
-                      <button
-                        type="button"
-                        className="admin-pagination__button"
-                        onClick={() =>
-                          setCurrentPage((current) => Math.min(totalPages, current + 1))
-                        }
-                        disabled={currentPage === totalPages}
-                      >
-                        Next
-                      </button>
-                    </div>
-                  </>
-                )}
+                <div className="admin-list-footer"><span className="admin-online-dot" /> Signed in as {username}</div>
               </aside>
-
-              <section className="admin-card admin-inbox__detail">
-                <div className="admin-section__header">
-                  <div>
-                    <p className="admin-card__eyebrow">Selected Query</p>
-                    <h2>{selectedSubmission?.subject || "Nothing selected"}</h2>
+              <section className="admin-inbox__detail" aria-label="Selected message">
+                {selectedSubmission ? <>
+                  <header className="admin-chat-header">
+                    <button type="button" className="admin-back" onClick={() => setMobileChatOpen(false)} aria-label="Back to messages">←</button>
+                    <div className="admin-thread__avatar">{getInitials(selectedSubmission.name)}</div>
+                    <div className="admin-chat-contact"><h2>{selectedSubmission.name || "Unknown sender"}</h2><p>{selectedSubmission.email || "No email provided"}</p></div>
+                    {replyHref && <a className="admin-reply" href={replyHref} target="_blank" rel="noreferrer">Reply in Gmail <span aria-hidden="true">↗</span></a>}
+                  </header>
+                  <div className="admin-chat-body">
+                    <div className="admin-date-pill">{formatDate(selectedSubmission.createdAt || selectedSubmission.receivedAt)}</div>
+                    <div className="admin-message-bubble"><span className="admin-message-label">{selectedSubmission.subject || "No subject"}</span><p>{selectedSubmission.message || "No message body."}</p><time>{formatDate(selectedSubmission.createdAt || selectedSubmission.receivedAt)}</time></div>
+                    <div className="admin-chat-info">Portfolio enquiry · IP: {selectedSubmission.ipAddress || "Unknown"}</div>
                   </div>
-                  {replyHref ? (
-                    <a
-                      className="admin-link"
-                      href={replyHref}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Reply in Gmail
-                    </a>
-                  ) : null}
-                </div>
-
-                {selectedSubmission ? (
-                  <div className="admin-detail">
-                    <div className="admin-detail__hero">
-                      <div className="admin-detail__avatar">
-                        {getInitials(selectedSubmission.name)}
-                      </div>
-                      <div className="admin-detail__meta">
-                        <h3>{selectedSubmission.name || "Unknown sender"}</h3>
-                        <p>
-                          {selectedSubmission.email || "No email provided"}
-                        </p>
-                        <span>
-                          {formatDate(
-                            selectedSubmission.createdAt ||
-                              selectedSubmission.receivedAt,
-                          )}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="admin-detail__grid">
-                      <article className="admin-detail__panel">
-                        <span>Subject</span>
-                        <strong>{selectedSubmission.subject || "No subject"}</strong>
-                      </article>
-                      <article className="admin-detail__panel">
-                        <span>IP Address</span>
-                        <strong>{selectedSubmission.ipAddress || "Unknown"}</strong>
-                      </article>
-                    </div>
-
-                    <article className="admin-detail__message">
-                      <span>Message</span>
-                      <p>{selectedSubmission.message || "No message body."}</p>
-                    </article>
-                  </div>
-                ) : (
-                  <div className="admin-empty-state admin-empty-state--detail">
-                    <p>Select a query from the inbox to inspect it here.</p>
-                  </div>
-                )}
+                  <footer className="admin-chat-footer"><span>Continue this conversation by email</span>{replyHref ? <a href={replyHref} target="_blank" rel="noreferrer">Reply in Gmail ↗</a> : <span>No email provided</span>}</footer>
+                </> : <div className="admin-chat-empty"><div className="admin-chat-empty__icon">✉</div><h2>Your inbox, all in one place.</h2><p>Select a message to read the enquiry and reply by email.</p></div>}
               </section>
             </section>
           </section>
