@@ -22,11 +22,11 @@ const momoLinks = [
 
 export const profile = {
   name: "Bala Vigness",
-  title: "Senior Software Development Engineer · Team Lead",
+  title: "Senior Software Engineer · Team Lead · Independent Developer",
   summary:
-    "I lead web and mobile engineering at Pallet, building React web platforms and React Native apps for iOS and Android.",
+    "I lead web and mobile engineering at Pallet and take on independent projects in React Native, web development, Shopify and Telegram automation. I help businesses turn product ideas into practical software.",
   about:
-    "I have 5+ years building software across retail, point-of-sale, HRMS, logistics, fintech, and banking. At Pallet, I lead a three-person team delivering a React web platform and seven production mobile apps for 22 retail clients. Previously, I led the nine-person MTN MoMo Uganda team and helped resolve 20+ production incidents in 60 days.",
+    "I have 5+ years building software across retail, point-of-sale, HRMS, logistics, fintech, and banking. At Pallet, I lead a three-person team delivering a React web platform and seven production mobile apps for 22 retail clients. Previously, I led the nine-person MTN MoMo Uganda team and helped resolve 20+ production incidents in 60 days. I also welcome independent development and consulting projects, with a focus on clear scope, reliable delivery and maintainable software.",
   location: "Bengaluru, Karnataka, India",
   email: "balavigness007@gmail.com",
   phone: "+91 8489517709",
