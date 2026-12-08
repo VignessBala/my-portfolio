@@ -16,6 +16,7 @@ import "./portfolio.css";
 const navigation = [
   { id: "services", label: "Services" },
   { id: "projects", label: "Work" },
+  { id: "products", label: "Products" },
   { id: "myself", label: "About" },
   { id: "history", label: "Experience" },
   { id: "skills", label: "Skills" },
@@ -212,10 +213,29 @@ function FreelanceServices() {
   );
 }
 
+const botLineup = [
+  { name: "TeleCommerce", category: "Commerce", mark: "TC", icon: "commerce", description: "Bring Shopify commerce into Telegram with product browsing, order tracking and merchant notifications.", features: ["Product catalogue", "Order updates", "Merchant workflows"] },
+  { name: "TeleAgent", category: "AI & support", mark: "TA", icon: "agent", description: "An AI-assisted business support concept for answering customer questions, qualifying leads and connecting to business knowledge.", features: ["Knowledge assistant", "Lead qualification", "Support workflows"] },
+  { name: "TeleAlert", category: "Notifications", mark: "TL", icon: "alert", description: "Personalized notifications for relevant jobs, deals and product availability using authorized data sources.", features: ["Custom filters", "Scheduled alerts", "Authorized data integrations"] },
+  { name: "TeleFinance", category: "Personal finance", mark: "TF", icon: "finance", description: "A Telegram-first personal finance concept for expense records, EMI schedules and payment reminders.", features: ["Expense tracking", "EMI reminders", "Budget summaries"] },
+];
+
+function ProductMark({ type }) {
+  return (
+    <svg viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      {type === "commerce" && <><path d="M10 17h28l3 24H7l3-24Z"/><path d="M17 17v-4a7 7 0 0 1 14 0v4"/></>}
+      {type === "agent" && <><rect x="8" y="12" width="32" height="26" rx="7"/><path d="M24 12V6m-8 24h16M8 21H4m36 0h4"/><circle cx="17" cy="22" r="2"/><circle cx="31" cy="22" r="2"/></>}
+      {type === "alert" && <><path d="M10 33h28l-4-6V19a10 10 0 0 0-20 0v8l-4 6Zm9 5a5 5 0 0 0 10 0M24 5v4"/></>}
+      {type === "finance" && <><rect x="6" y="11" width="36" height="29" rx="5"/><path d="M6 18h36m0 7H30v8h12"/><circle cx="34" cy="29" r="1"/></>}
+    </svg>
+  );
+}
+
 function IndependentProduct() {
   return (
-    <div className="portfolio-project-group">
-      <h3 data-reveal="">Independent product</h3>
+    <section id="products" className="portfolio-shell portfolio-section freelance-products" aria-labelledby="products-title">
+      <SectionHeading id="products-title">Independent products<span>.</span></SectionHeading>
+      <p className="freelance-intro" data-reveal="">A Telegram-first product lineup focused on practical automation for businesses and individuals. Explore the working release candidate and upcoming product concepts.</p>
       <article className="freelance-product" data-reveal="">
         <div className="freelance-product-art" aria-hidden="true">
           <svg viewBox="0 0 160 160" width="112" height="112" fill="none">
@@ -235,7 +255,20 @@ function IndependentProduct() {
           <a className="portfolio-button portfolio-button--accent" href={"mailto:" + profile.email + "?subject=TeleVault%20demo%20request"}>Request a demo ↗</a>
         </div>
       </article>
-    </div>
+      <div className="freelance-lineup-heading" data-reveal=""><h3>Product roadmap</h3><p>Planned concepts — not yet available for purchase. Register your interest or discuss a custom build.</p></div>
+      <div className="freelance-lineup">
+        {botLineup.map(bot => (
+          <article className={"freelance-lineup-card freelance-lineup-card--" + bot.icon} key={bot.name} data-reveal="">
+            <div className="freelance-lineup-top"><span className="freelance-lineup-icon"><ProductMark type={bot.icon}/></span><span className="freelance-lineup-status">PLANNED</span></div>
+            <p className="portfolio-label">{bot.category}</p>
+            <h4>{bot.name}</h4>
+            <p>{bot.description}</p>
+            <ul>{bot.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
+            <a className="portfolio-text-link" href={"mailto:" + profile.email + "?subject=" + encodeURIComponent(bot.name + " — product interest")}>Register interest ↗</a>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -318,7 +351,6 @@ export default function PortfolioPage() {
           <SectionHeading id="projects-title">
             Selected work<span>.</span>
           </SectionHeading>
-          <IndependentProduct />
           <div className="portfolio-project-group">
             <h3 data-reveal="">Current work at Pallet</h3>
             <div className="portfolio-pallet-list">
@@ -333,6 +365,8 @@ export default function PortfolioPage() {
             </div>
           </div>
         </section>
+
+        <IndependentProduct />
 
         <section id="myself" className="portfolio-about portfolio-section" aria-labelledby="about-title">
           <div className="portfolio-shell portfolio-about-inner">
@@ -357,13 +391,6 @@ export default function PortfolioPage() {
             {profile.experience.map((item, index) => (
               <ExperienceRow key={item.period} item={item} open={index === 0} />
             ))}
-          </div>
-          <div className="portfolio-education" data-reveal="">
-            <h3 className="portfolio-label">Education</h3>
-            <div>
-              <strong>{profile.education.degree}</strong>
-              <p>{profile.education.school} · {profile.education.score}</p>
-            </div>
           </div>
         </section>
 
