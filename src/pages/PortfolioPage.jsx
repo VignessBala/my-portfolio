@@ -14,6 +14,7 @@ import { usePortfolioMotion } from "./usePortfolioMotion";
 import "./portfolio.css";
 
 const navigation = [
+  { id: "services", label: "Services" },
   { id: "projects", label: "Work" },
   { id: "myself", label: "About" },
   { id: "history", label: "Experience" },
@@ -177,6 +178,67 @@ function ExperienceRow({ item, open }) {
   );
 }
 
+const freelanceServices = [
+  { number: "01", title: "Mobile app development", description: "Build or improve iOS and Android apps, from MVPs to production releases.", stack: "React Native / Expo / TypeScript" },
+  { number: "02", title: "Web apps & dashboards", description: "Responsive business platforms, SaaS interfaces and data-rich dashboards.", stack: "React / Next.js / REST APIs" },
+  { number: "03", title: "Telegram bots & automation", description: "Custom bots, paid membership workflows, notifications and business integrations.", stack: "Telegram Bot API / Node.js / SQLite" },
+  { number: "04", title: "Shopify development", description: "Merchant-facing interfaces, app integrations and e-commerce workflows.", stack: "Shopify / Polaris / React" },
+  { number: "05", title: "Business & AI integrations", description: "Connect systems, automate repetitive work and explore AI-powered workflows tailored to your needs.", stack: "APIs / Node.js / Workflow design" },
+  { number: "06", title: "Engineering consulting", description: "Architecture reviews, debugging, performance improvements and release support.", stack: "System design / CI/CD / Git" },
+];
+
+function FreelanceServices() {
+  return (
+    <section id="services" className="portfolio-shell portfolio-section freelance-section" aria-labelledby="services-title">
+      <SectionHeading id="services-title">What I can build<span>.</span></SectionHeading>
+      <p className="freelance-intro" data-reveal="">Independent engineering services for founders, businesses and teams. From a focused integration to a complete product, we define the scope together.</p>
+      <div className="freelance-grid">
+        {freelanceServices.map(service => (
+          <article className="freelance-service" key={service.number} data-reveal="" data-pointer="spotlight">
+            <span className="portfolio-label">{service.number} / SERVICE</span>
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+            <span className="freelance-stack">{service.stack}</span>
+            <a href={"mailto:" + profile.email + "?subject=" + encodeURIComponent("Project inquiry: " + service.title)} className="portfolio-text-link">Discuss this service ↗</a>
+          </article>
+        ))}
+      </div>
+      <div className="freelance-process" data-reveal="">
+        <h3>How we work</h3>
+        <ol>{["Discovery & scope", "Design & development", "Testing & review", "Delivery & handover"].map(step => <li key={step}>{step}</li>)}</ol>
+        <a href="#contact" className="portfolio-button portfolio-button--accent">Start a conversation ↗</a>
+      </div>
+    </section>
+  );
+}
+
+function IndependentProduct() {
+  return (
+    <div className="portfolio-project-group">
+      <h3 data-reveal="">Independent product</h3>
+      <article className="freelance-product" data-reveal="">
+        <div className="freelance-product-art" aria-hidden="true">
+          <svg viewBox="0 0 160 160" width="112" height="112" fill="none">
+            <path d="M80 15 133 35v42c0 34-23 55-53 68-30-13-53-34-53-68V35L80 15Z" stroke="currentColor" strokeWidth="3" fill="currentColor" fillOpacity=".08"/>
+            <rect x="54" y="69" width="52" height="42" rx="7" stroke="currentColor" strokeWidth="3"/>
+            <path d="M64 69V56a16 16 0 0 1 32 0v13M80 86v10" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>
+          </svg>
+          <strong>TELEVAULT</strong><span>MEMBERSHIP AUTOMATION</span>
+        </div>
+        <div className="freelance-product-copy">
+          <p className="portfolio-label">Self-built product / Release candidate</p>
+          <h4>TeleVault Lite</h4>
+          <p>A self-hosted Telegram bot designed to simplify paid private-channel memberships for creators and educators.</p>
+          <ul><li>Automated membership access, expiry and renewal reminders</li><li>Interactive operator dashboard and customer records</li><li>Telegram Stars checkout, refund tools and SQLite storage</li></ul>
+          <p className="freelance-stack">Node.js / Telegram Bot API / SQLite / Docker</p>
+          <p className="freelance-product-note">Demo admission and removal tested. Live payment and refund verification is still pending.</p>
+          <a className="portfolio-button portfolio-button--accent" href={"mailto:" + profile.email + "?subject=TeleVault%20demo%20request"}>Request a demo ↗</a>
+        </div>
+      </article>
+    </div>
+  );
+}
+
 export default function PortfolioPage() {
   const portfolioRef = useRef(null);
   usePortfolioMotion(portfolioRef);
@@ -194,7 +256,7 @@ export default function PortfolioPage() {
             {navigation.map(({ id, label }) => <a key={id} href={`#${id}`}>{label}</a>)}
             <span className="portfolio-nav-marker" aria-hidden="true" />
           </nav>
-          <a className="portfolio-button portfolio-button--small" href="#contact">Contact</a>
+          <a className="portfolio-button portfolio-button--small" href="#contact">Hire me</a>
         </div>
         <div className="portfolio-scroll-progress" aria-hidden="true" />
       </header>
@@ -203,13 +265,15 @@ export default function PortfolioPage() {
         <section id="hero" className="portfolio-shell portfolio-hero" aria-labelledby="hero-title" tabIndex={-1}>
           <div className="portfolio-hero-copy">
             <p className="portfolio-label portfolio-hero-role">{profile.title}</p>
+            <p className="freelance-availability"><span aria-hidden="true" /> Open to freelance project inquiries</p>
             <h1 id="hero-title">
               <span>Engineering</span>
               <span>web &amp; <em>mobile.</em></span>
             </h1>
             <p className="portfolio-hero-description">{profile.summary}</p>
             <div className="portfolio-actions">
-              <a className="portfolio-button portfolio-button--accent" href="#projects">Explore my work</a>
+              <a className="portfolio-button portfolio-button--accent" href="#contact">Discuss your project ↗</a>
+              <a className="portfolio-button portfolio-button--outline" href="#projects">Explore my work</a>
               <a className="portfolio-button portfolio-button--outline" href={profile.resumePath} target="_blank" rel="noreferrer">
                 View résumé
               </a>
@@ -249,10 +313,12 @@ export default function PortfolioPage() {
           </dl>
         </div>
 
+        <FreelanceServices />
         <section id="projects" className="portfolio-shell portfolio-section" aria-labelledby="projects-title">
           <SectionHeading id="projects-title">
             Selected work<span>.</span>
           </SectionHeading>
+          <IndependentProduct />
           <div className="portfolio-project-group">
             <h3 data-reveal="">Current work at Pallet</h3>
             <div className="portfolio-pallet-list">
@@ -321,7 +387,7 @@ export default function PortfolioPage() {
           <div className="portfolio-shell portfolio-contact-inner">
             <div>
               <SectionHeading id="contact-title">Let’s talk<span>.</span></SectionHeading>
-              <p>Get in touch about web and mobile engineering, technical leadership, or project opportunities.</p>
+              <p>Have a mobile app, web platform, Telegram bot or automation project in mind? Share your goals, timeline and budget. I also welcome technical leadership and consulting inquiries.</p>
               <address data-reveal="">
                 <a className="portfolio-text-link" href={`mailto:${profile.email}`}>{profile.email}</a>
                 <a className="portfolio-text-link" href={`tel:${profile.phoneLink}`}>{profile.phone}</a>
