@@ -1,5 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#b6f3da"/>
-  <path d="M12 16h12c7 0 11 3 11 8 0 3-2 6-5 7 4 1 6 4 6 8 0 6-5 9-12 9H12V16Zm8 7v6h4c2 0 3-1 3-3s-1-3-3-3h-4Zm0 13v5h5c2 0 3-1 3-3 0-1-1-2-3-2h-5Z" fill="#10231e"/>
-  <path d="m34 16 8 32h8l9-32h-8l-5 22-5-22h-7Z" fill="#10231e"/>
+  <defs>
+    <linearGradient id="aurora" x1="8" y1="12" x2="58" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f2c9b5"/>
+      <stop offset=".55" stop-color="#c4ade4"/>
+      <stop offset="1" stop-color="#a1bfdc"/>
+    </linearGradient>
+    <radialGradient id="sky" cx="30%" cy="22%" r="85%">
+      <stop offset="0" stop-color="#1c1838"/>
+      <stop offset="1" stop-color="#05070f"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#sky)"/>
+  <rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="none" stroke="#c4ade4" stroke-opacity=".35" stroke-width="1.5"/>
+  <ellipse cx="32" cy="33" rx="27" ry="9" fill="none" stroke="url(#aurora)" stroke-opacity=".55" stroke-width="2" transform="rotate(-18 32 33)"/>
+  <g fill="url(#aurora)">
+    <path d="M10 17h11.5c6.6 0 10.4 2.9 10.4 7.7 0 2.9-1.6 5.1-4.3 6.2 3.6.9 5.6 3.6 5.6 7.2 0 5.6-4.4 8.9-11.6 8.9H10V17Zm7.4 6.4v6h4c2 0 3.1-1 3.1-3s-1.1-3-3.1-3h-4Zm0 12.1v5.2h4.7c2.2 0 3.3-1 3.3-2.6s-1.1-2.6-3.3-2.6h-4.7Z"/>
+    <path d="M33.5 17h7.8l5.3 20.7L52 17h7.6l-9 30h-7.9l-9.2-30Z"/>
+  </g>
+  <path d="M52 6.5l1.2 3.3 3.3 1.2-3.3 1.2L52 15.5l-1.2-3.3-3.3-1.2 3.3-1.2Z" fill="#fff"/>
 </svg>

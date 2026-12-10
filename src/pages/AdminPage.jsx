@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import gradientBg from "../assets/bg_greidant.png";
+import Starfield from "./Starfield";
 import "./admin.css";
 
 const loginFormState = {
@@ -238,17 +238,12 @@ function AdminPage() {
 
   return (
     <div className="admin-shell">
-      <div className="admin-shell__bg">
-        <img
-          className="admin-shell__bg-image"
-          src={gradientBg}
-          alt="Admin background gradient"
-        />
-      </div>
+      <Starfield />
+      <div className="admin-aurora" aria-hidden="true" />
       <main className="admin-layout">
         <header className="admin-topbar">
           <div className="admin-brand">
-            <div className="admin-brand__mark">BV</div>
+            <div className="admin-brand__mark" aria-hidden="true">bv</div>
             <div>
               <p className="admin-brand__eyebrow">Bala Vigness</p>
               <p className="admin-brand__label">Portfolio Admin</p>

@@ -1,119 +1,79 @@
 import { useEffect } from "react";
 
-const clampProgress = (value) => Math.min(1, Math.max(0, value));
+const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 
 export function usePortfolioMotion(portfolioRef) {
   useEffect(() => {
     const portfolio = portfolioRef.current;
-    const progressBar = portfolio.querySelector(".portfolio-scroll-progress");
-    const hero = portfolio.querySelector(".portfolio-hero");
-    const timeline = portfolio.querySelector(".portfolio-timeline");
-    const checkpoints = Array.from(timeline.querySelectorAll(".portfolio-experience > summary"));
-    const header = portfolio.querySelector(".portfolio-header");
-    const navigation = header.querySelector(".portfolio-nav");
-    const navMarker = navigation.querySelector(".portfolio-nav-marker");
-    const sectionLinks = Array.from(header.querySelectorAll("a[href^='#']"), (link) => ({
+    const header = portfolio.querySelector(".site-header");
+    const progressBar = header.querySelector(".scroll-progress");
+    const navigation = header.querySelector(".site-nav");
+    const navMarker = navigation.querySelector(".nav-marker");
+    const hero = portfolio.querySelector(".hero");
+    const timeline = portfolio.querySelector(".timeline");
+    const timelineItems = Array.from(timeline.querySelectorAll(".timeline-item"));
+    const stackCards = Array.from(portfolio.querySelectorAll(".stack-card"));
+    const sectionLinks = Array.from(navigation.querySelectorAll("a[href^='#']"), (link) => ({
       link,
       section: document.getElementById(link.hash.slice(1)),
     }));
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const galleryMedia = window.matchMedia(
-      "(min-width: 58rem) and (min-height: 36rem) and (prefers-reduced-motion: no-preference)",
-    );
-    const gallery = portfolio.querySelector("[data-work-gallery]");
-    const galleryCards = Array.from(gallery.querySelectorAll("[data-gallery-card]"));
-    const gallerySlides = gallery.querySelectorAll(".portfolio-gallery-slide");
-    const gallerySteps = gallery.querySelectorAll(".portfolio-gallery-steps > span");
-    let activeGalleryIndex = 0;
-    let outgoingGalleryIndex = 0;
-    let activeSectionLink;
-    let activeCheckpoint = -1;
+    let activeLink;
     let progressFrame = 0;
+    let glowFrame = 0;
     const counterFrames = new Map();
 
-    galleryCards[activeGalleryIndex]?.setAttribute("data-current", "");
-
-    const showGallerySlide = (index) => {
-      if (index === activeGalleryIndex) return;
-
-      gallery.dataset.direction = index < activeGalleryIndex ? "backward" : "forward";
-      gallerySlides[outgoingGalleryIndex].removeAttribute("data-outgoing");
-      outgoingGalleryIndex = activeGalleryIndex;
-      gallerySlides[outgoingGalleryIndex].setAttribute("data-outgoing", "");
-      gallerySlides[activeGalleryIndex].removeAttribute("data-active");
-      gallerySteps[activeGalleryIndex].removeAttribute("data-active");
-      galleryCards[activeGalleryIndex].removeAttribute("data-current");
-      gallerySlides[index].setAttribute("data-active", "");
-      gallerySteps[index].setAttribute("data-active", "");
-      galleryCards[index].setAttribute("data-current", "");
-      activeGalleryIndex = index;
-    };
-
+    /* ---------- Nav marker, progress, hero, timeline ---------- */
     const showSection = (link) => {
-      const inNavigation = navigation.contains(link);
-      if (inNavigation) {
+      if (link) {
         navMarker.style.setProperty("--marker-x", `${link.offsetLeft}px`);
         navMarker.style.setProperty("--marker-width", `${link.offsetWidth}px`);
       }
-
-      if (link === activeSectionLink) return;
-      activeSectionLink?.removeAttribute("aria-current");
-      link.setAttribute("aria-current", "location");
-      navMarker.toggleAttribute("data-visible", inNavigation);
-      activeSectionLink = link;
-    };
-
-    const showCheckpoint = (index) => {
-      if (index === activeCheckpoint) return;
-
-      checkpoints.forEach((summary, position) => {
-        if (position > index) {
-          summary.removeAttribute("data-checkpoint");
-        } else {
-          summary.dataset.checkpoint = position === index ? "active" : "passed";
-        }
-      });
-      activeCheckpoint = index;
+      if (link === activeLink) return;
+      activeLink?.removeAttribute("aria-current");
+      link?.setAttribute("aria-current", "location");
+      navMarker.toggleAttribute("data-visible", Boolean(link));
+      activeLink = link;
     };
 
     const updateProgress = () => {
       progressFrame = 0;
-      const viewportHeight = window.innerHeight;
-      const scrollable = document.documentElement.scrollHeight - viewportHeight;
-      const progress = scrollable > 0 ? clampProgress(window.scrollY / scrollable) : 0;
-      const sectionLine = header.getBoundingClientRect().bottom + Math.min(96, viewportHeight * .15);
-      const currentSection = progress >= .99
-        ? sectionLinks.at(-1)
-        : sectionLinks.reduce((current, item) =>
-          item.section.getBoundingClientRect().top <= sectionLine ? item : current, sectionLinks[0]);
-
-      if (reducedMotion.matches) {
-        progressBar.style.setProperty("--scroll-progress", progress);
-        showSection(currentSection.link);
-        return;
-      }
-
-      const heroBounds = hero.getBoundingClientRect();
-      const timelineBounds = timeline.getBoundingClientRect();
-      const heroProgress = clampProgress(-heroBounds.top / heroBounds.height);
-      const timelineLine = viewportHeight * .52;
-      const timelineProgress = clampProgress((timelineLine - timelineBounds.top) / timelineBounds.height);
-      const checkpointIndex = checkpoints.reduce((active, summary, index) => {
-        const { top, height } = summary.getBoundingClientRect();
-        return top + height / 2 <= timelineLine ? index : active;
-      }, -1);
-      const galleryIndex = galleryMedia.matches
-        ? galleryCards.reduce((active, card, index) =>
-          card.getBoundingClientRect().top <= viewportHeight * 0.54 ? index : active, 0)
-        : activeGalleryIndex;
+      const viewport = window.innerHeight;
+      const scrollable = document.documentElement.scrollHeight - viewport;
+      const progress = scrollable > 0 ? clamp(window.scrollY / scrollable) : 0;
+      const line = header.getBoundingClientRect().bottom + viewport * 0.2;
+      const current = sectionLinks.reduce(
+        (found, item) => (item.section.getBoundingClientRect().top <= line ? item : found),
+        null,
+      );
 
       progressBar.style.setProperty("--scroll-progress", progress);
-      hero.style.setProperty("--hero-progress", heroProgress);
-      timeline.style.setProperty("--timeline-progress", timelineProgress);
-      showSection(currentSection.link);
-      showCheckpoint(checkpointIndex);
-      showGallerySlide(galleryIndex);
+      header.toggleAttribute("data-scrolled", window.scrollY > 24);
+      showSection(current?.link);
+
+      const heroBounds = hero.getBoundingClientRect();
+      hero.style.setProperty("--hero-progress", reducedMotion.matches ? 0 : clamp(-heroBounds.top / heroBounds.height));
+
+      const timelineBounds = timeline.getBoundingClientRect();
+      const marker = viewport * 0.55;
+      timeline.style.setProperty("--timeline-progress", clamp((marker - timelineBounds.top) / timelineBounds.height));
+      timelineItems.forEach((item) => {
+        const top = item.getBoundingClientRect().top + 28;
+        item.toggleAttribute("data-reached", top <= marker);
+      });
+
+      // Sticky project cards shrink and dim as the next card slides over them.
+      stackCards.forEach((card, index) => {
+        const next = stackCards[index + 1];
+        if (!next || reducedMotion.matches) {
+          card.style.setProperty("--stack", 0);
+          return;
+        }
+        const { top, height } = card.getBoundingClientRect();
+        const covered = clamp((top + height - next.getBoundingClientRect().top) / height);
+        card.style.setProperty("--stack", covered.toFixed(3));
+      });
     };
 
     const queueProgress = () => {
@@ -123,103 +83,136 @@ export function usePortfolioMotion(portfolioRef) {
     updateProgress();
     window.addEventListener("scroll", queueProgress, { passive: true });
     window.addEventListener("resize", queueProgress);
-    reducedMotion.addEventListener("change", queueProgress);
     const resizeObserver = typeof ResizeObserver === "function" ? new ResizeObserver(queueProgress) : null;
     resizeObserver?.observe(portfolio);
-    sectionLinks.forEach(({ link }) => resizeObserver?.observe(link));
+    timelineItems.forEach((item) => item.addEventListener("toggle", queueProgress));
 
+    /* ---------- Counters ---------- */
     const animateCounter = (counter) => {
-      const finalValue = counter.dataset.counter;
-      const parts = /^(\d+)(.*)$/.exec(finalValue);
+      const parts = /^(\d+)(.*)$/.exec(counter.dataset.counter);
       if (!parts || reducedMotion.matches) return;
-
       const [, digits, suffix] = parts;
       const start = performance.now();
       const tick = (now) => {
-        const progress = reducedMotion.matches ? 1 : Math.min(1, (now - start) / 1000);
-        const value = Math.round(Number(digits) * (1 - (1 - progress) ** 3));
-        counter.textContent = `${value}${suffix}`;
-
-        if (progress < 1) {
-          counterFrames.set(counter, requestAnimationFrame(tick));
-        } else {
-          counterFrames.delete(counter);
-        }
+        const t = Math.min(1, (now - start) / 900);
+        counter.textContent = `${Math.round(Number(digits) * (1 - (1 - t) ** 4))}${suffix}`;
+        if (t < 1) counterFrames.set(counter, requestAnimationFrame(tick));
+        else counterFrames.delete(counter);
       };
-
       counterFrames.set(counter, requestAnimationFrame(tick));
     };
 
+    /* ---------- Blur-in reveals ---------- */
     const revealItems = portfolio.querySelectorAll("[data-reveal]");
-    let observer;
+    let revealObserver;
     if (typeof IntersectionObserver === "function") {
-      observer = new IntersectionObserver((entries) => {
+      revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(({ isIntersecting, target }) => {
           if (!isIntersecting) return;
-
-          observer.unobserve(target);
+          revealObserver.unobserve(target);
           target.dataset.reveal = "shown";
           target.querySelectorAll("[data-counter]").forEach(animateCounter);
         });
-      }, { rootMargin: "0px 0px -6% 0px" });
+      }, { rootMargin: "0px 0px 15% 0px" });
 
       revealItems.forEach((item) => {
-        if (item.getBoundingClientRect().top >= window.innerHeight) {
-          item.dataset.reveal = "pending";
-        }
-        observer.observe(item);
+        if (item.getBoundingClientRect().top >= window.innerHeight * 0.92) item.dataset.reveal = "pending";
+        else item.querySelectorAll("[data-counter]").forEach(animateCounter);
+        revealObserver.observe(item);
       });
     }
 
-    const pointerItems = portfolio.querySelectorAll("[data-pointer]");
-    const moveLight = (event) => {
-      if (event.pointerType !== "mouse" || reducedMotion.matches || !finePointer.matches) return;
+    /* ---------- Proximity glow borders ---------- */
+    const glowCards = Array.from(portfolio.querySelectorAll("[data-glow]"));
+    const visibleGlow = new Set();
+    const glowObserver = typeof IntersectionObserver === "function"
+      ? new IntersectionObserver((entries) => {
+        entries.forEach(({ isIntersecting, target }) => {
+          if (isIntersecting) visibleGlow.add(target);
+          else {
+            visibleGlow.delete(target);
+            target.style.setProperty("--glow", 0);
+          }
+        });
+      })
+      : null;
+    glowCards.forEach((card) => glowObserver?.observe(card));
 
+    let pointer = null;
+    const paintGlow = () => {
+      glowFrame = 0;
+      if (!pointer) return;
+      visibleGlow.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        const x = pointer.x - rect.left;
+        const y = pointer.y - rect.top;
+        const dx = Math.max(rect.left - pointer.x, 0, pointer.x - rect.right);
+        const dy = Math.max(rect.top - pointer.y, 0, pointer.y - rect.bottom);
+        const distance = Math.hypot(dx, dy);
+        card.style.setProperty("--gx", `${x}px`);
+        card.style.setProperty("--gy", `${y}px`);
+        card.style.setProperty("--glow", clamp(1 - distance / 180).toFixed(3));
+      });
+    };
+
+    const onPointerMove = (event) => {
+      if (event.pointerType !== "mouse" || reducedMotion.matches || !finePointer.matches) return;
+      pointer = { x: event.clientX, y: event.clientY };
+      if (!glowFrame) glowFrame = requestAnimationFrame(paintGlow);
+    };
+    const onScrollGlow = () => {
+      if (pointer && !glowFrame) glowFrame = requestAnimationFrame(paintGlow);
+    };
+    const onPointerLeave = (event) => {
+      if (event.relatedTarget) return;
+      pointer = null;
+      glowCards.forEach((card) => card.style.setProperty("--glow", 0));
+    };
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("scroll", onScrollGlow, { passive: true });
+    document.addEventListener("pointerout", onPointerLeave);
+
+    /* ---------- Avatar tilt ---------- */
+    const tiltItems = portfolio.querySelectorAll("[data-pointer='tilt']");
+    const tilt = (event) => {
+      if (event.pointerType !== "mouse" || reducedMotion.matches || !finePointer.matches) return;
       const item = event.currentTarget;
       const rect = item.getBoundingClientRect();
       const x = (event.clientX - rect.left) / rect.width;
       const y = (event.clientY - rect.top) / rect.height;
-
-      if (item.dataset.pointer === "tilt") {
-        item.style.setProperty("--tilt-x", `${(0.5 - y) * 10}deg`);
-        item.style.setProperty("--tilt-y", `${(x - 0.5) * 12}deg`);
-      } else {
-        item.style.setProperty("--light-x", `${x * 100}%`);
-        item.style.setProperty("--light-y", `${y * 100}%`);
-      }
+      item.style.setProperty("--tilt-x", `${(0.5 - y) * 16}deg`);
+      item.style.setProperty("--tilt-y", `${(x - 0.5) * 16}deg`);
     };
-
     const resetTilt = ({ currentTarget }) => {
       currentTarget.style.removeProperty("--tilt-x");
       currentTarget.style.removeProperty("--tilt-y");
     };
-
-    pointerItems.forEach((item) => {
-      item.addEventListener("pointermove", moveLight, { passive: true });
-      if (item.dataset.pointer === "tilt") item.addEventListener("pointerleave", resetTilt);
+    tiltItems.forEach((item) => {
+      item.addEventListener("pointermove", tilt, { passive: true });
+      item.addEventListener("pointerleave", resetTilt);
     });
 
     return () => {
       window.removeEventListener("scroll", queueProgress);
       window.removeEventListener("resize", queueProgress);
-      reducedMotion.removeEventListener("change", queueProgress);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("scroll", onScrollGlow);
+      document.removeEventListener("pointerout", onPointerLeave);
+      timelineItems.forEach((item) => item.removeEventListener("toggle", queueProgress));
       resizeObserver?.disconnect();
+      revealObserver?.disconnect();
+      glowObserver?.disconnect();
       cancelAnimationFrame(progressFrame);
-      activeSectionLink?.removeAttribute("aria-current");
-      navMarker.removeAttribute("data-visible");
-      showCheckpoint(-1);
-      showGallerySlide(0);
-      gallerySlides[outgoingGalleryIndex]?.removeAttribute("data-outgoing");
-      galleryCards[0]?.removeAttribute("data-current");
-      delete gallery.dataset.direction;
-      observer?.disconnect();
+      cancelAnimationFrame(glowFrame);
+      activeLink?.removeAttribute("aria-current");
       revealItems.forEach((item) => { item.dataset.reveal = ""; });
       counterFrames.forEach((frame, counter) => {
         cancelAnimationFrame(frame);
         counter.textContent = counter.dataset.counter;
       });
-      pointerItems.forEach((item) => {
-        item.removeEventListener("pointermove", moveLight);
+      tiltItems.forEach((item) => {
+        item.removeEventListener("pointermove", tilt);
         item.removeEventListener("pointerleave", resetTilt);
       });
     };
